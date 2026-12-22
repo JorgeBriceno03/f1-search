@@ -4,10 +4,16 @@ function Hero() {
 
     return (
         <section className="relative min-h-[400px] md:min-h-[550px]
-                            flex items-center bg-cover bg-center"
-                 style={{ backgroundImage: "url('/images/default-hero.png')" }}>
+                    flex items-center bg-contain bg-no-repeat
+                    bg-center md:bg-right bg-[#0c0c0e]"
+                 style={{ backgroundImage: "url('/img/default-hero.png')" }}>
 
-            <div className="absolute inset-0 bg-black/60" />
+            <div className="absolute inset-0 bg-black/60
+                md:bg-transparent
+                md:bg-linear-to-r
+                md:from-black
+                md:via-black/30
+                md:to-transparent" />
 
             <div className="relative z-10 px-5 md:px-12 max-w-3xl">
 

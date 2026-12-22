@@ -10,8 +10,8 @@ interface CardProps {
 function Card({ name, image, path, type }: CardProps) {
 
     const defaultImage = type === "driver"
-        ? "/images/default-driver.png"
-        : "/images/default-race.png";
+        ? "/img/default-driver.png"
+        : "/img/default-race.png";
 
     return (
         <Link to={path}
