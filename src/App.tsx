@@ -1,15 +1,27 @@
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
 function App() {
 
     return (
-        <main className="min-h-screen bg-zinc-950 text-white flex items-center justify-center">
+        <div className="min-h-screen flex flex-col">
 
-            <h1 className="text-5xl font-bold text-red-600">
-                F1 Search
-            </h1>
+            <Navbar />
 
-        </main>
-    )
+            <main className="flex-1 flex items-center
+                             justify-center">
 
+                <h1 className="text-4xl md:text-6xl
+                               font-bold text-f1-red">
+                    F1 Search
+                </h1>
+
+            </main>
+
+            <Footer />
+
+        </div>
+    );
 }
 
-export default App
+export default App;
