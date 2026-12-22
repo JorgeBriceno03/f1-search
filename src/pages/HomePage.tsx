@@ -1,5 +1,8 @@
 import Hero from "../components/Hero";
 import Card from "../components/Card";
+import { drivers } from "../data/drivers";
+import { circuits } from "../data/circuits";
+import { Link } from "react-router-dom";
 
 function HomePage() {
 
@@ -9,36 +12,30 @@ function HomePage() {
 
             <section className="px-5 md:px-12 py-10">
 
-                <h2 className="text-2xl font-bold mb-5">
-                    Pilotos destacados
-                </h2>
+                <div className="flex items-center justify-between mb-5">
+
+                    <h2 className="text-xl md:text-3xl font-bold">
+                        Pilotos destacados
+                    </h2>
+
+                    <Link to="/drivers" className="text-f1-red">
+                        Ver todos
+                    </Link>
+
+                </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3
                                 lg:grid-cols-4 gap-4">
 
-                    <Card
-                        name="Fernando Alonso"
-                        path="/drivers/alonso"
-                        type="driver"
-                    />
-
-                    <Card
-                        name="Max Verstappen"
-                        path="/drivers/max_verstappen"
-                        type="driver"
-                    />
-
-                    <Card
-                        name="Charles Leclerc"
-                        path="/drivers/leclerc"
-                        type="driver"
-                    />
-
-                    <Card
-                        name="Carlos Sainz"
-                        path="/drivers/sainz"
-                        type="driver"
-                    />
+                    {drivers.slice(0, 4).map(driver => (
+                        <Card
+                            key={driver.id}
+                            name={driver.name}
+                            image={driver.image}
+                            path={`/drivers/${driver.id}`}
+                            type="driver"
+                        />
+                    ))}
 
                 </div>
 
@@ -46,30 +43,30 @@ function HomePage() {
 
             <section className="px-5 md:px-12 pb-10">
 
-                <h2 className="text-2xl font-bold mb-5">
-                    Circuitos destacados
-                </h2>
+                <div className="flex items-center justify-between mb-5">
+
+                    <h2 className="text-xl md:text-3xl font-bold">
+                        Circuitos destacados
+                    </h2>
+
+                    <Link to="/circuits" className="text-f1-red">
+                        Ver todos
+                    </Link>
+
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2
                                 lg:grid-cols-3 gap-4">
 
-                    <Card
-                        name="Mónaco"
-                        path="/circuits/monaco"
-                        type="circuit"
-                    />
-
-                    <Card
-                        name="Monza"
-                        path="/circuits/monza"
-                        type="circuit"
-                    />
-
-                    <Card
-                        name="Spa-Francorchamps"
-                        path="/circuits/spa"
-                        type="circuit"
-                    />
+                    {circuits.slice(0, 3).map(circuit => (
+                        <Card
+                            key={circuit.id}
+                            name={circuit.name}
+                            image={circuit.image}
+                            path={`/circuits/${circuit.id}`}
+                            type="circuit"
+                        />
+                    ))}
 
                 </div>
 

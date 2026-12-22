@@ -1,20 +1,43 @@
 import { useParams } from "react-router-dom";
 
-function CircuitDetailPage() {
+import { drivers } from "../data/drivers";
+import { driverStats } from "../data/driverStats";
+
+import DriverProfile from "../components/DriverProfile";
+import SeasonStats from "../components/SeasonStats";
+import CareerStats from "../components/CareerStats";
+import NotFoundPage from "./NotFoundPage";
+
+function DriverDetailPage() {
 
     const { id } = useParams();
 
+    const driver = drivers.find(driver => driver.id === id);
+
+    const stats = driverStats.find(stats => stats.driverId === id);
+
+    if (!driver) {
+        return <NotFoundPage />;
+    }
+
     return (
-        <section className="p-5 md:p-12">
+        <section className="px-5 md:px-12 py-10">
 
-            <h1 className="text-3xl font-bold">
-                Detalles del circuito
-            </h1>
+            <DriverProfile driver={driver} />
 
-            <p>Identificador: {id}</p>
+            {stats ? (
+                <>
+                    <SeasonStats stats={stats.season} />
+                    <CareerStats stats={stats.career} />
+                </>
+            ) : (
+                <p className="text-gray-400 mt-10">
+                    Estadísticas no disponibles.
+                </p>
+            )}
 
         </section>
     );
 }
 
-export default CircuitDetailPage;
+export default DriverDetailPage;
