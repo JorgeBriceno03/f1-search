@@ -1,5 +1,15 @@
+import { Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+
+import FavoritesPage from "./pages/FavoritesPage";
+import HomePage from "./pages/HomePage";
+import DriversPage from "./pages/DriversPage";
+import CircuitsPage from "./pages/CircuitsPage";
+import DriverDetailPage from "./pages/DriverDetailPage";
+import CircuitDetailPage from "./pages/CircuitDetailPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
 
@@ -8,13 +18,30 @@ function App() {
 
             <Navbar />
 
-            <main className="flex-1 flex items-center
-                             justify-center">
+            <main className="flex-1">
 
-                <h1 className="text-4xl md:text-6xl
-                               font-bold text-f1-red">
-                    F1 Search
-                </h1>
+                <Routes>
+
+                    <Route path="/" element={<HomePage />} />
+
+                    <Route path="/drivers"
+                           element={<DriversPage />} />
+
+                    <Route path="/favorites" element={<FavoritesPage />} />
+
+                    <Route path="/drivers/:id"
+                           element={<DriverDetailPage />} />
+
+                    <Route path="/circuits"
+                           element={<CircuitsPage />} />
+
+                    <Route path="/circuits/:id"
+                           element={<CircuitDetailPage />} />
+
+                    <Route path="*"
+                           element={<NotFoundPage />} />
+
+                </Routes>
 
             </main>
 

@@ -22,6 +22,10 @@ function Navbar() {
                         Inicio
                     </Link>
 
+                    <Link to="/favorites" className="hover:text-f1-red">
+                        Favoritos
+                    </Link>
+
                     <Link to="/drivers" className="hover:text-f1-red">
                         Pilotos
                     </Link>
@@ -50,6 +54,10 @@ function Navbar() {
 
                     <Link to="/" onClick={() => setMenuOpen(false)}>
                         Inicio
+                    </Link>
+
+                    <Link to="/favorites" onClick={() => setMenuOpen(false)}>
+                        Favoritos
                     </Link>
 
                     <Link to="/drivers" onClick={() => setMenuOpen(false)}>
