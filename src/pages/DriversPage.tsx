@@ -44,6 +44,7 @@ function DriversPage() {
                 {filteredDrivers.map(driver => (
                     <Card
                         key={driver.id}
+                        id={driver.id}
                         name={driver.name}
                         image={driver.image}
                         path={`/drivers/${driver.id}`}

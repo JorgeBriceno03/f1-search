@@ -1,4 +1,5 @@
 import type { Driver } from "../types/Driver";
+import FavoriteButton from "./FavoriteButton";
 
 interface DriverProfileProps {
     driver: Driver;
@@ -37,7 +38,13 @@ function DriverProfile({ driver }: DriverProfileProps) {
                     Fecha de nacimiento: {driver.dateOfBirth}
                 </p>
 
+                <div className="mt-5">
+                    <FavoriteButton id={driver.id} type="driver" />
+                </div>
+
             </div>
+
+            
 
         </section>
     );

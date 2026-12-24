@@ -29,12 +29,13 @@ function HomePage() {
 
                     {drivers.slice(0, 4).map(driver => (
                         <Card
-                            key={driver.id}
-                            name={driver.name}
-                            image={driver.image}
-                            path={`/drivers/${driver.id}`}
-                            type="driver"
-                        />
+                        key={driver.id}
+                        id={driver.id}
+                        name={driver.name}
+                        image={driver.image}
+                        path={`/drivers/${driver.id}`}
+                        type="driver"
+                    />
                     ))}
 
                 </div>
@@ -61,6 +62,7 @@ function HomePage() {
                     {circuits.slice(0, 3).map(circuit => (
                         <Card
                             key={circuit.id}
+                            id={circuit.id}
                             name={circuit.name}
                             image={circuit.image}
                             path={`/circuits/${circuit.id}`}

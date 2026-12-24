@@ -44,6 +44,7 @@ function CircuitsPage() {
                 {filteredCircuits.map(circuit => (
                     <Card
                         key={circuit.id}
+                        id={circuit.id}
                         name={circuit.name}
                         image={circuit.image}
                         path={`/circuits/${circuit.id}`}
