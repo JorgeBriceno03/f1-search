@@ -42,7 +42,7 @@ La aplicación utiliza datos simulados (mock data). En la siguiente fase se desa
 Clonar el repositorio:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/JorgeBriceno03/f1-search
 ```
 
 Acceder al proyecto:
@@ -125,7 +125,7 @@ El control de versiones se realiza mediante Git y GitHub, utilizando ramas para 
 
 ## Enlaces
 
-- Aplicación desplegada: URL_DE_VERCEL
+- Aplicación desplegada: [URL_DE_VERCEL](f1-search.vercel.app)
 - Tablero Kanban: [URL_DE_TRELLO](https://trello.com/b/1u9bzSuT/f1-serach)
 
 ## Autor
