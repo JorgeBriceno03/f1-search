@@ -20,7 +20,7 @@ function CircuitDetailPage() {
                             items-center gap-8">
 
                 <img
-                    src={circuit.image || "/images/default-race.png"}
+                    src={circuit.image || "/img/default-race.png"}
                     alt={circuit.name}
                     className="w-full lg:w-1/2
                                aspect-video object-cover rounded-lg"

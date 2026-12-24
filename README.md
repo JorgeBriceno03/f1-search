@@ -1,32 +1,135 @@
-# React + TypeScript + Vite
+# 🏎️ F1 Search
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+F1 Search es una aplicación web que permite consultar información sobre pilotos y circuitos de Fórmula 1 mediante una interfaz moderna, responsive e inspirada en el diseño de Netflix, utilizando los colores característicos de la Fórmula 1.
 
-Currently, two official plugins are available:
+El proyecto se desarrolla como parte del ciclo formativo de Desarrollo de Aplicaciones Web (DAW).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Estado del proyecto
 
-## React Compiler
+Actualmente se ha desarrollado la primera fase del proyecto, correspondiente al frontend.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+La aplicación utiliza datos simulados (mock data). En la siguiente fase se desarrollará un backend con Node.js y Express para consultar información real mediante la API de Jolpica F1.
 
-## Expanding the Oxlint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- Consulta de pilotos y circuitos.
+- Búsqueda por nombre.
+- Visualización de información detallada de pilotos.
+- Estadísticas de temporada y resumen histórico mediante datos simulados.
+- Visualización de información de circuitos.
+- Sistema de favoritos para pilotos y circuitos.
+- Persistencia de favoritos mediante LocalStorage.
+- Navegación entre páginas.
+- Diseño responsive.
+- Tarjetas interactivas con efectos hover.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Tecnologías utilizadas
+
+- React
+- TypeScript
+- Tailwind CSS
+- Vite
+- React Router
+- Context API
+- LocalStorage
+- Lucide React
+- Git y GitHub
+- Trello
+- Vercel
+
+## Instalación y ejecución
+
+Clonar el repositorio:
+
+```bash
+git clone URL_DEL_REPOSITORIO
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Acceder al proyecto:
+
+```bash
+cd f1-search
+```
+
+Instalar las dependencias:
+
+```bash
+npm install
+```
+
+Ejecutar el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+Generar la compilación de producción:
+
+```bash
+npm run build
+```
+
+## Estructura del proyecto
+
+```text
+f1-search/
+├── public/
+│   └── img/
+├── docs/
+├── src/
+│   ├── api/
+│   ├── components/
+│   ├── context/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   ├── types/
+│   ├── utils/
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── package.json
+├── vercel.json
+└── README.md
+```
+
+## Metodología de trabajo
+
+Para la gestión del proyecto se utiliza la metodología Kanban mediante Trello, organizando las tareas en tres columnas:
+
+- Lista de tareas.
+- En proceso.
+- Hecho.
+
+El control de versiones se realiza mediante Git y GitHub, utilizando ramas para desarrollar las diferentes funcionalidades.
+
+## Documentación
+
+## Documentación
+
+- [Investigación Agile](docs/agile.md)
+- [Idea del proyecto](docs/idea.md)
+- [Gestión del proyecto](docs/project-management.md)
+- [Diseño y arquitectura](docs/design.md)
+- [Componentes](docs/components.md)
+- [Hooks](docs/hooks.md)
+
+## Próximas mejoras
+
+- Desarrollo del backend con Node.js y Express.
+- Integración con la API de Jolpica F1.
+- Obtención de fotografías mediante MediaWiki.
+- Consulta de estadísticas reales.
+- Gestión de peticiones HTTP.
+- Gestión de estados de carga y errores de la API.
+
+## Enlaces
+
+- Aplicación desplegada: URL_DE_VERCEL
+- Tablero Kanban: [URL_DE_TRELLO](https://trello.com/b/1u9bzSuT/f1-serach)
+
+## Autor
+
+Jorge Briceño — Desarrollo de Aplicaciones Web.
+
+Proyecto académico no oficial, sin afiliación con la Fórmula 1.

@@ -12,8 +12,8 @@ interface CardProps {
 function Card({ id, name, image, path, type }: CardProps) {
 
     const defaultImage = type === "driver"
-        ? "/images/default-driver.png"
-        : "/images/default-race.png";
+        ? "/img/default-driver.png"
+        : "/img/default-race.png";
 
     return (
         <article className="relative">
@@ -31,15 +31,9 @@ function Card({ id, name, image, path, type }: CardProps) {
                 <img
                     src={image || defaultImage}
                     alt={name}
-                    loading="lazy"
-                    onError={event => {
-                        if (event.currentTarget.getAttribute("src") !== defaultImage) {
-                            event.currentTarget.src = defaultImage;
-                        }
-                    }}
                     className="w-full h-full object-cover
-                               transition-transform duration-300
-                               group-hover:scale-105"
+                            transition-transform duration-300
+                            group-hover:scale-105"
                 />
 
                 <div className="absolute inset-0 flex items-center
