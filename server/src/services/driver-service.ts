@@ -1,26 +1,51 @@
 import type { Driver } from "../types/Driver";
 
-const drivers: Driver[] = [
-    {
-        id: "alonso",
-        name: "Fernando Alonso",
-        nationality: "Spanish",
-        dateOfBirth: "1981-07-29",
-        number: "14"
-    },
-    {
-        id: "sainz",
-        name: "Carlos Sainz",
-        nationality: "Spanish",
-        dateOfBirth: "1994-09-01",
-        number: "55"
-    }
-];
+import type {
+    JolpicaDriver,
+    JolpicaDriverResponse
+} from "../types/JolpicaDriver";
 
-export const getDrivers = () => {
-    return drivers;
+import { getJolpica } from "../clients/jolpica-client";
+
+
+const mapDriver = (driver: JolpicaDriver): Driver => {
+
+    return {
+        id: driver.driverId,
+        name: `${driver.givenName} ${driver.familyName}`,
+        nationality: driver.nationality,
+        dateOfBirth: driver.dateOfBirth,
+        number: driver.permanentNumber
+    };
+
 };
 
-export const getDriverById = (id: string) => {
-    return drivers.find(driver => driver.id === id);
+
+export const getDrivers = async (): Promise<Driver[]> => {
+
+    const data = await getJolpica<JolpicaDriverResponse>(
+        "/current/drivers/?limit=100"
+    );
+
+    return data.MRData.DriverTable.Drivers.map(mapDriver);
+
+};
+
+
+export const getDriverById = async (
+    id: string
+): Promise<Driver | undefined> => {
+
+    const data = await getJolpica<JolpicaDriverResponse>(
+        `/drivers/${encodeURIComponent(id)}/`
+    );
+
+    const driver = data.MRData.DriverTable.Drivers[0];
+
+    if (!driver) {
+        return undefined;
+    }
+
+    return mapDriver(driver);
+
 };

@@ -1,31 +1,63 @@
 import type { Request, Response } from "express";
+
 import * as driverService from "../services/driver-service";
 
-export const getDrivers = (req: Request, res: Response) => {
 
-    const drivers = driverService.getDrivers();
+export const getDrivers = async (
+    req: Request,
+    res: Response
+) => {
 
-    res.status(200).json(drivers);
+    try {
+
+        const drivers = await driverService.getDrivers();
+
+        res.status(200).json(drivers);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(502).json({
+            message: "Error al obtener los pilotos"
+        });
+
+    }
 
 };
 
-export const getDriverById = (
+
+export const getDriverById = async (
     req: Request<{ id: string }>,
     res: Response
 ) => {
 
-    const id = req.params.id;
+    try {
 
-    const driver = driverService.getDriverById(id);
+        const id = req.params.id;
 
-    if (!driver) {
-        res.status(404).json({
-            message: "Piloto no encontrado"
+        const driver = await driverService.getDriverById(id);
+
+        if (!driver) {
+
+            res.status(404).json({
+                message: "Piloto no encontrado"
+            });
+
+            return;
+
+        }
+
+        res.status(200).json(driver);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(502).json({
+            message: "Error al obtener el piloto"
         });
 
-        return;
     }
-
-    res.status(200).json(driver);
 
 };
