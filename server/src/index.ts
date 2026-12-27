@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import driverRoutes from "./routes/driver-routes";
+import circuitRoutes from "./routes/circuit-routes";
 
 dotenv.config();
 
@@ -18,6 +20,9 @@ app.get("/", (req, res) => {
     });
 
 });
+
+app.use("/api/drivers", driverRoutes);
+app.use("/api/circuits", circuitRoutes);
 
 app.listen(PORT, () => {
 
