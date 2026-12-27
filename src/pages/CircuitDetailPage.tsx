@@ -22,8 +22,13 @@ function CircuitDetailPage() {
                 <img
                     src={circuit.image || "/img/default-race.png"}
                     alt={circuit.name}
+                    onError={event => {
+                        if (event.currentTarget.getAttribute("src") !== "/img/default-race.png") {
+                            event.currentTarget.src = "/img/default-race.png";
+                        }
+                    }}
                     className="w-full lg:w-1/2
-                               aspect-video object-cover rounded-lg"
+                            aspect-video object-cover rounded-lg"
                 />
 
                 <div>
