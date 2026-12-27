@@ -1,4 +1,5 @@
 import type { Circuit } from "../types/Circuit";
+import { getWikipediaImage } from "../clients/mediawiki-client";
 
 import type {
     JolpicaCircuit,
@@ -8,13 +9,18 @@ import type {
 import { getJolpica } from "../clients/jolpica-client";
 
 
-const mapCircuit = (circuit: JolpicaCircuit): Circuit => {
+const mapCircuit = async (
+    circuit: JolpicaCircuit
+): Promise<Circuit> => {
+
+    const image = await getWikipediaImage(circuit.url);
 
     return {
         id: circuit.circuitId,
         name: circuit.circuitName,
         country: circuit.Location.country,
-        locality: circuit.Location.locality
+        locality: circuit.Location.locality,
+        image: image
     };
 
 };
@@ -26,7 +32,9 @@ export const getCircuits = async (): Promise<Circuit[]> => {
         "/current/circuits/?limit=100"
     );
 
-    return data.MRData.CircuitTable.Circuits.map(mapCircuit);
+    return Promise.all(
+        data.MRData.CircuitTable.Circuits.map(mapCircuit)
+    );
 
 };
 

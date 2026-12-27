@@ -1,4 +1,5 @@
 import type { Driver } from "../types/Driver";
+import { getWikipediaImage } from "../clients/mediawiki-client";
 
 import type {
     JolpicaDriver,
@@ -8,14 +9,19 @@ import type {
 import { getJolpica } from "../clients/jolpica-client";
 
 
-const mapDriver = (driver: JolpicaDriver): Driver => {
+const mapDriver = async (
+    driver: JolpicaDriver
+): Promise<Driver> => {
+
+    const image = await getWikipediaImage(driver.url);
 
     return {
         id: driver.driverId,
         name: `${driver.givenName} ${driver.familyName}`,
         nationality: driver.nationality,
         dateOfBirth: driver.dateOfBirth,
-        number: driver.permanentNumber
+        number: driver.permanentNumber,
+        image: image
     };
 
 };
@@ -27,7 +33,9 @@ export const getDrivers = async (): Promise<Driver[]> => {
         "/current/drivers/?limit=100"
     );
 
-    return data.MRData.DriverTable.Drivers.map(mapDriver);
+    return Promise.all(
+        data.MRData.DriverTable.Drivers.map(mapDriver)
+    );
 
 };
 
