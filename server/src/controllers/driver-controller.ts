@@ -1,29 +1,19 @@
 import type { Request, Response } from "express";
+
+import * as driverService from "../services/driver-service.js";
 import * as statsService from "../services/driver-stats-service.js";
 
-import * as driverService from "../services/driver-service";
+import { AppError } from "../errors/app-error.js";
 
 
 export const getDrivers = async (
     req: Request,
     res: Response
-) => {
+): Promise<void> => {
 
-    try {
+    const drivers = await driverService.getDrivers();
 
-        const drivers = await driverService.getDrivers();
-
-        res.status(200).json(drivers);
-
-    } catch (error) {
-
-        console.error(error);
-
-        res.status(502).json({
-            message: "Error al obtener los pilotos"
-        });
-
-    }
+    res.status(200).json(drivers);
 
 };
 
@@ -31,108 +21,60 @@ export const getDrivers = async (
 export const getDriverById = async (
     req: Request<{ id: string }>,
     res: Response
-) => {
+): Promise<void> => {
 
-    try {
+    const driver = await driverService.getDriverById(req.params.id);
 
-        const id = req.params.id;
+    if (!driver) {
 
-        const driver = await driverService.getDriverById(id);
-
-        if (!driver) {
-
-            res.status(404).json({
-                message: "Piloto no encontrado"
-            });
-
-            return;
-
-        }
-
-        res.status(200).json(driver);
-
-    } catch (error) {
-
-        console.error(error);
-
-        res.status(502).json({
-            message: "Error al obtener el piloto"
-        });
+        throw new AppError("Piloto no encontrado", 404);
 
     }
 
+    res.status(200).json(driver);
+
 };
+
 
 export const getSeasonStats = async (
     req: Request<{ id: string }>,
     res: Response
-) => {
+): Promise<void> => {
 
-    try {
+    const id = req.params.id;
 
-        const id = req.params.id;
+    const driver = await driverService.getDriverById(id);
 
-        const driver = await driverService.getDriverById(id);
+    if (!driver) {
 
-        if (!driver) {
-
-            res.status(404).json({
-                message: "Piloto no encontrado"
-            });
-
-            return;
-
-        }
-
-        const stats = await statsService.getSeasonStats(id);
-
-        res.status(200).json(stats);
-
-    } catch (error) {
-
-        console.error(error);
-
-        res.status(502).json({
-            message: "Error al obtener las estadísticas"
-        });
+        throw new AppError("Piloto no encontrado", 404);
 
     }
 
+    const stats = await statsService.getSeasonStats(id);
+
+    res.status(200).json(stats);
+
 };
+
 
 export const getDriverStats = async (
     req: Request<{ id: string }>,
     res: Response
-) => {
+): Promise<void> => {
 
-    try {
+    const id = req.params.id;
 
-        const id = req.params.id;
+    const driver = await driverService.getDriverById(id);
 
-        const driver = await driverService.getDriverById(id);
+    if (!driver) {
 
-        if (!driver) {
-
-            res.status(404).json({
-                message: "Piloto no encontrado"
-            });
-
-            return;
-
-        }
-
-        const stats = await statsService.getDriverStats(id);
-
-        res.status(200).json(stats);
-
-    } catch (error) {
-
-        console.error(error);
-
-        res.status(502).json({
-            message: "Error al obtener las estadísticas"
-        });
+        throw new AppError("Piloto no encontrado", 404);
 
     }
+
+    const stats = await statsService.getDriverStats(id);
+
+    res.status(200).json(stats);
 
 };
