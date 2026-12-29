@@ -7,4 +7,8 @@ router.get("/", driverController.getDrivers);
 
 router.get("/:id", driverController.getDriverById);
 
+router.get("/:id/stats/season", driverController.getSeasonStats);
+
+router.get("/:id/stats", driverController.getDriverStats);
+
 export default router;
