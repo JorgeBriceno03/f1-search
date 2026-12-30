@@ -2,66 +2,91 @@ import { useState, useMemo } from "react";
 
 import Card from "../components/Card";
 import SearchBar from "../components/SearchBar";
-import { drivers } from "../data/drivers";
+import Loading from "../components/Loading";
+import ErrorMessage from "../components/ErrorMessage";
 
-function DriversPage() {
+import { useFetch } from "../hooks/useFetch";
+import { getDrivers } from "../api/drivers-client";
+
+
+export default function DriversPage() {
 
     const [search, setSearch] = useState("");
 
+    const { data: drivers, loading, error } = useFetch(getDrivers);
+
+
     const filteredDrivers = useMemo(() => {
 
-        return drivers.filter(driver =>
-            driver.name.toLowerCase()
-                .includes(search.toLowerCase().trim())
+        return (drivers ?? []).filter(driver =>
+            driver.name.toLowerCase().includes(
+                search.toLowerCase().trim()
+            )
         );
 
-    }, [search]);
+    }, [drivers, search]);
+
+
+    if (loading) {
+
+        return <Loading />;
+
+    }
+
+    if (error) {
+
+        return <ErrorMessage message={error} />;
+
+    }
+
 
     return (
-        <section className="px-5 md:px-12 py-10">
 
-            <h1 className="text-3xl md:text-4xl font-bold mb-8">
+        <main className="max-w-7xl mx-auto px-6 py-10">
+
+            <h1 className="text-3xl font-bold mb-6">
                 Pilotos
             </h1>
 
-            <div className="max-w-md mb-6">
+            <SearchBar
+                value={search}
+                onChange={setSearch}
+                placeholder="Buscar piloto..."
+            />
 
-                <SearchBar
-                    value={search}
-                    onChange={setSearch}
-                    placeholder="Buscar piloto..."
-                />
-
-            </div>
-
-            <p className="text-gray-400 mb-5">
+            <p className="text-gray-400 my-5">
                 {filteredDrivers.length} pilotos encontrados
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3
-                            lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            {filteredDrivers.length === 0 ? (
 
-                {filteredDrivers.map(driver => (
-                    <Card
-                        key={driver.id}
-                        id={driver.id}
-                        name={driver.name}
-                        image={driver.image}
-                        path={`/drivers/${driver.id}`}
-                        type="driver"
-                    />
-                ))}
-
-            </div>
-
-            {filteredDrivers.length === 0 && (
-                <p className="text-center text-gray-400 py-16">
+                <p className="text-center text-gray-400 py-10">
                     No se encontraron pilotos.
                 </p>
+
+            ) : (
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+
+                    {filteredDrivers.map(driver => (
+
+                        <Card
+                            key={driver.id}
+                            id={driver.id}
+                            name={driver.name}
+                            image={driver.image}
+                            path={`/drivers/${driver.id}`}
+                            type="driver"
+                        />
+
+                    ))}
+
+                </div>
+
             )}
 
-        </section>
-    );
-}
+        </main>
 
-export default DriversPage;
+    );
+
+}

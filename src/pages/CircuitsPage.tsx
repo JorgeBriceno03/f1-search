@@ -2,66 +2,91 @@ import { useState, useMemo } from "react";
 
 import Card from "../components/Card";
 import SearchBar from "../components/SearchBar";
-import { circuits } from "../data/circuits";
+import Loading from "../components/Loading";
+import ErrorMessage from "../components/ErrorMessage";
 
-function CircuitsPage() {
+import { useFetch } from "../hooks/useFetch";
+import { getCircuits } from "../api/circuits-client";
+
+
+export default function CircuitsPage() {
 
     const [search, setSearch] = useState("");
 
+    const { data: circuits, loading, error } = useFetch(getCircuits);
+
+
     const filteredCircuits = useMemo(() => {
 
-        return circuits.filter(circuit =>
-            circuit.name.toLowerCase()
-                .includes(search.toLowerCase().trim())
+        return (circuits ?? []).filter(circuit =>
+            circuit.name.toLowerCase().includes(
+                search.toLowerCase().trim()
+            )
         );
 
-    }, [search]);
+    }, [circuits, search]);
+
+
+    if (loading) {
+
+        return <Loading />;
+
+    }
+
+    if (error) {
+
+        return <ErrorMessage message={error} />;
+
+    }
+
 
     return (
-        <section className="px-5 md:px-12 py-10">
 
-            <h1 className="text-3xl md:text-4xl font-bold mb-8">
+        <main className="max-w-7xl mx-auto px-6 py-10">
+
+            <h1 className="text-3xl font-bold mb-6">
                 Circuitos
             </h1>
 
-            <div className="max-w-md mb-6">
+            <SearchBar
+                value={search}
+                onChange={setSearch}
+                placeholder="Buscar circuito..."
+            />
 
-                <SearchBar
-                    value={search}
-                    onChange={setSearch}
-                    placeholder="Buscar circuito..."
-                />
-
-            </div>
-
-            <p className="text-gray-400 mb-5">
+            <p className="text-gray-400 my-5">
                 {filteredCircuits.length} circuitos encontrados
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2
-                            lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {filteredCircuits.length === 0 ? (
 
-                {filteredCircuits.map(circuit => (
-                    <Card
-                        key={circuit.id}
-                        id={circuit.id}
-                        name={circuit.name}
-                        image={circuit.image}
-                        path={`/circuits/${circuit.id}`}
-                        type="circuit"
-                    />
-                ))}
-
-            </div>
-
-            {filteredCircuits.length === 0 && (
-                <p className="text-center text-gray-400 py-16">
+                <p className="text-center text-gray-400 py-10">
                     No se encontraron circuitos.
                 </p>
+
+            ) : (
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    {filteredCircuits.map(circuit => (
+
+                        <Card
+                            key={circuit.id}
+                            id={circuit.id}
+                            name={circuit.name}
+                            image={circuit.image}
+                            path={`/circuits/${circuit.id}`}
+                            type="circuit"
+                        />
+
+                    ))}
+
+                </div>
+
             )}
 
-        </section>
-    );
-}
+        </main>
 
-export default CircuitsPage;
+    );
+
+}
