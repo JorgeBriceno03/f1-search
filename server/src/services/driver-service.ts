@@ -1,14 +1,6 @@
 import type { Driver } from "../types/Driver";
 import { getWikipediaImage } from "../clients/mediawiki-client";
-import { Cache } from "../utils/cache";
 
-const seasonCache = new Cache<SeasonStats>();
-
-const careerCache = new Cache<CareerStats>();
-
-const SEASON_TTL = 15 * 60 * 1000;
-
-const CAREER_TTL = 60 * 60 * 1000;
 
 import type {
     JolpicaDriver,

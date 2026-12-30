@@ -40,6 +40,9 @@ import type {
 
 import { Cache } from "../utils/cache.js"
 
+import * as driverStatsRepository
+    from "../repositories/driver-stats-repository.js";
+
 
 const seasonCache = new Cache<SeasonStats>();
 
@@ -274,7 +277,38 @@ export const getSeasonStats = async (
 
         id,
 
-        () => calculateSeasonStats(id),
+        async () => {
+
+            const currentYear = new Date().getFullYear();
+
+            const savedStats =
+                await driverStatsRepository.getSeasonStats(
+                    id,
+                    currentYear
+                );
+
+            if (savedStats) {
+
+                console.log("DATABASE HIT: season", id);
+
+                return savedStats;
+
+            }
+
+            console.log("DATABASE MISS: season", id);
+
+            const stats = await calculateSeasonStats(id);
+
+            await driverStatsRepository.saveSeasonStats(
+                id,
+                stats
+            );
+
+            console.log("DATABASE SAVE: season", id);
+
+            return stats;
+
+        },
 
         SEASON_TTL
 
@@ -291,7 +325,33 @@ export const getCareerStats = async (
 
         id,
 
-        () => calculateCareerStats(id),
+        async () => {
+
+            const savedStats =
+                await driverStatsRepository.getCareerStats(id);
+
+            if (savedStats) {
+
+                console.log("DATABASE HIT: career", id);
+
+                return savedStats;
+
+            }
+
+            console.log("DATABASE MISS: career", id);
+
+            const stats = await calculateCareerStats(id);
+
+            await driverStatsRepository.saveCareerStats(
+                id,
+                stats
+            );
+
+            console.log("DATABASE SAVE: career", id);
+
+            return stats;
+
+        },
 
         CAREER_TTL
 

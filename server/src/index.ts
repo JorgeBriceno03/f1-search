@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-
+import { connectDatabase } from "./config/database";
 import driverRoutes from "./routes/driver-routes";
 import circuitRoutes from "./routes/circuit-routes";
 
@@ -55,8 +55,34 @@ app.use(errorMiddleware);
 
 // Iniciar servidor
 
-app.listen(PORT, () => {
+const startServer = async (): Promise<void> => {
 
-    console.log(`Servidor ejecutándose en el puerto ${PORT}`);
+    try {
 
-});
+        await connectDatabase();
+
+        app.listen(PORT, () => {
+
+            console.log(
+                `Servidor ejecutándose en http://localhost:${PORT}`
+            );
+
+        });
+
+    } catch (error) {
+
+        console.error("Error al iniciar el servidor:", error);
+
+        process.exit(1);
+
+    }
+
+};
+
+
+if (!process.env.VERCEL) {
+
+    startServer();
+
+}
+export default app;
