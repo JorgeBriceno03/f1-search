@@ -3,6 +3,12 @@ import pg from "pg";
 
 dotenv.config();
 
+const databaseUrl = new URL(process.env.DATABASE_URL!);
+
+console.log("DATABASE HOST:", databaseUrl.hostname);
+console.log("DATABASE PORT:", databaseUrl.port);
+console.log("DATABASE NAME:", databaseUrl.pathname);
+
 const { Pool } = pg;
 
 
