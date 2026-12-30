@@ -1,7 +1,13 @@
 export interface JolpicaStanding {
+
     position: string;
     points: string;
     wins: string;
+
+    Driver: {
+        driverId: string;
+    };
+
 }
 
 export interface JolpicaStandingList {

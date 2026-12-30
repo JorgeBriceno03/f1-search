@@ -38,11 +38,25 @@ import type {
     JolpicaSeasonsResponse
 } from "../types/JolpicaSeasons.js";
 
+import { Cache } from "../utils/cache.js"
+
+
+const seasonCache = new Cache<SeasonStats>();
+
+const careerCache = new Cache<CareerStats>();
+
+const SEASON_TTL = 15 * 60 * 1000;
+
+const CAREER_TTL = 60 * 60 * 1000;
 
 const TTL = 15 * 60 * 1000;
 
+const HISTORICAL_TTL = 7 * 24 * 60 * 60 * 1000;
 
-export const getSeasonStats = async (
+const standingsCache = new Cache<JolpicaStandingList[]>();
+
+
+const calculateSeasonStats = async (
     id: string
 ): Promise<SeasonStats> => {
 
@@ -126,7 +140,7 @@ export const getSeasonStats = async (
 
 };
 
-export const getCareerStats = async (
+const calculateCareerStats = async (
     id: string
 ): Promise<CareerStats> => {
 
@@ -140,21 +154,35 @@ export const getCareerStats = async (
         data => data.MRData.SeasonTable.Seasons
     );
 
-
     const standings: JolpicaStandingList[] = [];
 
+for (const season of seasons) {
 
-    for (const season of seasons) {
+    const seasonStandings = await getStandingsBySeason(
+        season.season
+    );
 
-        const data = await getJolpica<JolpicaStandingsResponse>(
-            `/${season.season}/drivers/${driverId}/driverstandings/`
+    for (const standing of seasonStandings) {
+
+        const driverStanding = standing.DriverStandings.find(
+            driver => driver.Driver.driverId === id
         );
 
-        standings.push(
-            ...data.MRData.StandingsTable.StandingsLists
-        );
+        if (driverStanding) {
+
+            standings.push({
+
+                ...standing,
+
+                DriverStandings: [driverStanding]
+
+            });
+
+        }
 
     }
+
+}
 
     const races = await getAllJolpicaPages<
         JolpicaResultsResponse,
@@ -238,6 +266,39 @@ export const getCareerStats = async (
 
 };
 
+export const getSeasonStats = async (
+    id: string
+): Promise<SeasonStats> => {
+
+    return seasonCache.getOrFetch(
+
+        id,
+
+        () => calculateSeasonStats(id),
+
+        SEASON_TTL
+
+    );
+
+};
+
+
+export const getCareerStats = async (
+    id: string
+): Promise<CareerStats> => {
+
+    return careerCache.getOrFetch(
+
+        id,
+
+        () => calculateCareerStats(id),
+
+        CAREER_TTL
+
+    );
+
+};
+
 export const getDriverStats = async (
     id: string
 ): Promise<DriverStats> => {
@@ -255,5 +316,33 @@ export const getDriverStats = async (
         career: career
 
     };
+
+};
+
+const getStandingsBySeason = async (
+    season: string
+): Promise<JolpicaStandingList[]> => {
+
+    const currentYear = new Date().getFullYear();
+
+    const ttl = Number(season) < currentYear
+        ? HISTORICAL_TTL
+        : SEASON_TTL;
+
+    return standingsCache.getOrFetch(
+
+        season,
+
+        () => getAllJolpicaPages<
+            JolpicaStandingsResponse,
+            JolpicaStandingList
+        >(
+            `/${season}/driverstandings/`,
+            data => data.MRData.StandingsTable.StandingsLists
+        ),
+
+        ttl
+
+    );
 
 };
