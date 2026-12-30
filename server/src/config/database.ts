@@ -3,25 +3,36 @@ import pg from "pg";
 
 dotenv.config();
 
-const databaseUrl = new URL(process.env.DATABASE_URL!);
+const { Pool, Client } = pg;
 
-console.log("DATABASE HOST:", databaseUrl.hostname);
-console.log("DATABASE PORT:", databaseUrl.port);
-console.log("DATABASE NAME:", databaseUrl.pathname);
-
-const { Pool } = pg;
+const connectionString = process.env.DATABASE_URL;
 
 
-if (!process.env.DATABASE_URL) {
+if (!connectionString) {
 
     throw new Error("DATABASE_URL no está configurada");
 
 }
 
 
+// Depuración temporal
+
+const databaseUrl = new URL(connectionString);
+
+
+
+console.log("DATABASE URL HOST:", databaseUrl.hostname);
+
+console.log("VERCEL ENV:", process.env.VERCEL_ENV);
+
+console.log("DATABASE DEBUG VERSION: 2");
+
+
+// Pool de conexiones
+
 export const pool = new Pool({
 
-    connectionString: process.env.DATABASE_URL,
+    connectionString,
 
     max: 5,
 
