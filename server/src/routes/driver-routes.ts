@@ -11,4 +11,9 @@ router.get("/:id/stats/season", driverController.getSeasonStats);
 
 router.get("/:id/stats", driverController.getDriverStats);
 
+router.get(
+    "/:id/stats/career",
+    driverController.getCareerStats
+);
+
 export default router;

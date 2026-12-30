@@ -78,3 +78,24 @@ export const getDriverStats = async (
     res.status(200).json(stats);
 
 };
+
+export const getCareerStats = async (
+    req: Request,
+    res: Response
+): Promise<void> => {
+
+    const id = String(req.params.id);
+
+    const driver = await driverService.getDriverById(id);
+
+    if (!driver) {
+
+        throw new AppError("Piloto no encontrado", 404);
+
+    }
+
+    const stats = await statsService.getCareerStats(id);
+
+    res.status(200).json(stats);
+
+};

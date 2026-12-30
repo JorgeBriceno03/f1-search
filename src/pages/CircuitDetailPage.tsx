@@ -1,63 +1,123 @@
 import { useParams } from "react-router-dom";
-import { circuits } from "../data/circuits";
-import NotFoundPage from "./NotFoundPage";
+import { useCallback } from "react";
+
+import { getCircuitById } from "../api/circuits-client";
+import { useFetch } from "../hooks/useFetch";
+
+import Loading from "../components/Loading";
+import ErrorMessage from "../components/ErrorMessage";
 import FavoriteButton from "../components/FavoriteButton";
+import NotFoundPage from "./NotFoundPage";
+
 
 function CircuitDetailPage() {
 
     const { id } = useParams();
 
-    const circuit = circuits.find(circuit => circuit.id === id);
+    const fetchCircuit = useCallback(
+        () => getCircuitById(id!),
+        [id]
+    );
 
-    if (!circuit) {
-        return <NotFoundPage />;
+    const {
+        data: circuit,
+        loading,
+        error
+    } = useFetch(fetchCircuit);
+
+
+    if (loading) {
+
+        return <Loading />;
+
     }
 
+
+    if (error) {
+
+        return <ErrorMessage message={error} />;
+
+    }
+
+
+    if (!circuit) {
+
+        return <NotFoundPage />;
+
+    }
+
+
     return (
-        <section className="px-5 md:px-12 py-10">
 
-            <div className="flex flex-col lg:flex-row
-                            items-center gap-8">
+        <main className="max-w-7xl mx-auto px-6 py-10">
 
-                <img
-                    src={circuit.image || "/img/default-race.png"}
-                    alt={circuit.name}
-                    onError={event => {
-                        if (event.currentTarget.getAttribute("src") !== "/img/default-race.png") {
-                            event.currentTarget.src = "/img/default-race.png";
-                        }
-                    }}
-                    className="w-full lg:w-1/2
-                            aspect-video object-cover rounded-lg"
-                />
+            <div className="flex flex-col md:flex-row
+                items-center gap-10">
 
-                <div>
+                <div className="w-full md:w-1/2
+                    aspect-video bg-f1-gray rounded-xl
+                    overflow-hidden">
 
-                    <h1 className="text-3xl md:text-5xl font-bold">
+                    <img
+                        src={circuit.image || "/img/default-race.png"}
+                        alt={circuit.name}
+                        className={`w-full h-full object-contain p-8
+                            ${circuit.image?.endsWith(".svg")
+                                ? "-rotate-90"
+                                : ""
+                            }`}
+                        onError={(event) => {
+
+                            if (event.currentTarget.getAttribute("src")
+                                !== "/img/default-race.png") {
+
+                                event.currentTarget.src =
+                                    "/img/default-race.png";
+
+                                event.currentTarget.classList.remove(
+                                    "-rotate-90"
+                                );
+
+                            }
+
+                        }}
+                    />
+
+                </div>
+
+                <div className="flex-1 space-y-4">
+
+                    <h1 className="text-4xl font-bold">
+
                         {circuit.name}
+
                     </h1>
 
-                    <p className="text-gray-400 mt-5">
+                    <p className="text-gray-400">
+
                         País: {circuit.country}
+
                     </p>
 
-                    <p className="text-gray-400 mt-2">
-                        Localidad: {circuit.locality}
+                    <p className="text-gray-400">
+
+                        Ciudad: {circuit.locality}
+
                     </p>
 
-                    <div className="mt-5">
-                        <FavoriteButton
-                            id={circuit.id}
-                            type="circuit"
-                        />
-                    </div>
+                    <FavoriteButton
+                        id={circuit.id}
+                        type="circuit"
+                    />
 
                 </div>
 
             </div>
 
-        </section>
+        </main>
+
     );
+
 }
 
 export default CircuitDetailPage;

@@ -2,11 +2,13 @@ import { Link } from "react-router-dom";
 import FavoriteButton from "./FavoriteButton";
 
 interface CardProps {
+
     id: string;
     name: string;
     image?: string;
     path: string;
     type: "driver" | "circuit";
+
 }
 
 function Card({ id, name, image, path, type }: CardProps) {
@@ -16,36 +18,57 @@ function Card({ id, name, image, path, type }: CardProps) {
         : "/img/default-race.png";
 
     return (
+
         <article className="relative">
 
             <Link
                 to={path}
-                aria-label={`Ver detalles de ${name}`}
                 className={`group relative block overflow-hidden
-                            rounded-lg bg-f1-gray
-                            ${type === "driver"
-                                ? "aspect-[3/4]"
-                                : "aspect-video"}`}
+                    rounded-lg bg-f1-gray
+                    ${type === "driver"
+                        ? "aspect-[3/4]"
+                        : "aspect-video"
+                    }`}
             >
 
                 <img
                     src={image || defaultImage}
                     alt={name}
-                    className="w-full h-full object-cover
-                            transition-transform duration-300
-                            group-hover:scale-105"
+                    onError={(event) => {
+
+                        if (event.currentTarget.getAttribute("src") !== defaultImage) {
+
+                            event.currentTarget.src = defaultImage;
+
+                            event.currentTarget.classList.remove("-rotate-90");
+
+                        }
+
+                    }}
+                    className={`w-full h-full
+                        transition-transform duration-300
+                        group-hover:scale-105
+                        ${type === "driver"
+                            ? "object-cover"
+                            : "object-contain p-8"
+                        }
+                        ${type === "circuit" && image?.endsWith(".svg")
+                            ? "-rotate-90"
+                            : ""
+                        }`}
                 />
 
-                <div className="absolute inset-0 flex items-center
-                                justify-center bg-black/60
-                                transition-opacity duration-300
-                                [@media(hover:hover)]:opacity-0
-                                group-hover:opacity-100
-                                group-focus-visible:opacity-100">
+                <div className="absolute inset-0 flex
+                    items-center justify-center bg-black/60
+                    transition-opacity
+                    [@media(hover:hover)]:opacity-0
+                    group-hover:opacity-100
+                    group-focus-visible:opacity-100">
 
-                    <h2 className="text-white text-lg md:text-2xl
-                                   font-bold text-center px-3">
+                    <h2 className="text-xl font-bold text-center px-4">
+
                         {name}
+
                     </h2>
 
                 </div>
@@ -59,7 +82,9 @@ function Card({ id, name, image, path, type }: CardProps) {
             </div>
 
         </article>
+
     );
+
 }
 
 export default Card;
